@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Token budget",
+    "description": "Sets a token ceiling for each turn of a Session: live usage in the composer, one 80% reminder where the model may ask for more, a 120% wrap-up warning, and a hard stop before the request that would cross 125%.",
+    "detail": "docs/DETAIL.md"
+  }
+}

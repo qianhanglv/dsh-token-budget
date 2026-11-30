@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="A token budget control inside the composer, with its tier menu open">
+  <rect width="640" height="300" rx="20" fill="#eef1f7"/>
+
+  <!-- tier menu -->
+  <g>
+    <rect x="322" y="24" width="212" height="182" rx="14" fill="#ffffff" stroke="#dde3ec"/>
+    <rect x="338" y="40" width="64" height="6" rx="3" fill="#c8d1e0"/>
+    <rect x="492" y="40" width="26" height="6" rx="3" fill="#c8d1e0"/>
+
+    <!-- rows -->
+    <rect x="338" y="60" width="180" height="18" rx="6" fill="#eef4ff"/>
+    <path d="M342 69 l4 4 l7 -8" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="358" y="66" width="46" height="6" rx="3" fill="#8fa0b8"/>
+
+    <rect x="358" y="88" width="38" height="6" rx="3" fill="#b6c2d4"/>
+    <rect x="358" y="110" width="50" height="6" rx="3" fill="#b6c2d4"/>
+    <rect x="358" y="132" width="62" height="6" rx="3" fill="#b6c2d4"/>
+    <rect x="358" y="154" width="74" height="6" rx="3" fill="#b6c2d4"/>
+    <rect x="358" y="176" width="86" height="6" rx="3" fill="#d9534f"/>
+    <rect x="492" y="174" width="26" height="6" rx="3" fill="#f0b4b2"/>
+  </g>
+
+  <!-- composer card -->
+  <g>
+    <rect x="40" y="216" width="560" height="68" rx="22" fill="#ffffff" stroke="#d6dce6"/>
+
+    <!-- attach -->
+    <circle cx="72" cy="250" r="13" fill="#f0f3f8"/>
+    <rect x="66" y="248" width="12" height="4" rx="2" fill="#8a97ab"/>
+    <rect x="70" y="244" width="4" height="12" rx="2" fill="#8a97ab"/>
+
+    <!-- permission control -->
+    <rect x="96" y="236" width="132" height="28" rx="14" fill="#f6f8fb" stroke="#e2e8f0"/>
+    <circle cx="114" cy="250" r="4" fill="#8a97ab"/>
+    <rect x="126" y="247" width="56" height="5" rx="2.5" fill="#a9b6c8"/>
+    <path d="M196 247 l6 6 l-6 6" fill="none" stroke="#a9b6c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- token budget control -->
+    <rect x="242" y="235" width="148" height="30" rx="15" fill="#eaf2ff" stroke="#a9c8f5"/>
+    <path d="M257 256 a7 7 0 1 1 11 -5" fill="none" stroke="#2f6fdd" stroke-width="3" stroke-linecap="round"/>
+    <rect x="278" y="246" width="76" height="6" rx="3" fill="#d5e3f8"/>
+    <rect x="278" y="246" width="42" height="6" rx="3" fill="#2f6fdd"/>
+    <rect x="360" y="246" width="18" height="6" rx="3" fill="#9db9e3"/>
+
+    <!-- model selector -->
+    <rect x="446" y="247" width="70" height="5" rx="2.5" fill="#c2cbd9"/>
+    <path d="M528 247 l6 6 l-6 6" fill="none" stroke="#c2cbd9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- submit -->
+    <circle cx="562" cy="250" r="16" fill="#3b6fe0"/>
+    <path d="M562 257 v-12 M555 251 l7 -7 l7 7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- pointer from the menu to the control -->
+  <path d="M330 206 L330 224 L312 224" fill="none" stroke="#c8d1e0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

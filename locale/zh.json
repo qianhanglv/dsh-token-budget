@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "本轮 token 预算",
+    "description": "为每个会话的每一轮输出设一个 token 上限：用量实时显示，80% 提醒一次并可由 AI 申请追加，120% 提醒收尾，125% 在发起下一次请求前硬性停止。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

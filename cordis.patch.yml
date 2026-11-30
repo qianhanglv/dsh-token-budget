@@ -1,0 +1,6 @@
+# Inserts the token-budget guard into the composed profile: one Host row that
+# owns the per-turn accounting, the enforcement ladder, and the extension tool.
+- insert:
+    - id: token-budget
+      name: 'dsh-token-budget'
+      config: {}
