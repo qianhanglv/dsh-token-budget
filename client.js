@@ -27,7 +27,7 @@ window.__ModuleLoader__.load({
     const ENTRY_ID = 'token-budget'
 
     /** Keyed by the bundle's package name on its Plugins page. */
-    const BUNDLE = 'dsh-token-budget'
+    const BUNDLE = '@qianhanglv/dsh-token-budget'
 
     /** Matches BUILTIN_TIERS in index.js. */
     const BUILTIN_TIERS = '1M, 5M, 10M, 30M, 50M, 100M, 300M'

@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "title": {
+    "en": "qian's DSH plugins",
+    "zh": "qian 的 DSH 插件"
+  },
+  "description": {
+    "en": "DSH bundles published by qian.",
+    "zh": "qian 发布的 DSH 插件。"
+  },
+  "metadata": {
+    "categories": {
+      "budget": {
+        "title": {
+          "en": "Budget & cost",
+          "zh": "预算与成本"
+        }
+      }
+    },
+    "labels": {},
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "@qianhanglv/dsh-token-budget",
+      "title": {
+        "en": "Token Budget",
+        "zh": "本轮 token 预算"
+      },
+      "description": {
+        "en": "A per-turn token ceiling in the composer: live usage, one 80% reminder where the model may ask for more, a 120% wrap-up warning, and a hard stop before the request that would cross 125%.",
+        "zh": "在输入框里为每一轮输出设 token 上限：实时用量、80% 提醒（AI 可申请追加）、120% 收尾警告，以及在越线请求发出前 125% 硬性停止。"
+      },
+      "icon": "../icon.svg",
+      "author": "qian",
+      "repository": {
+        "url": "https://github.com/qianhanglv/dsh-token-budget"
+      },
+      "metadata": {
+        "category": "budget",
+        "keywords": [
+          "token",
+          "budget",
+          "limit",
+          "cost",
+          "turn"
+        ],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1796045703,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {}
+        }
+      ]
+    }
+  ]
+}

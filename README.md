@@ -45,9 +45,21 @@ Because every step re-sends the conversation, cache reads dominate a normal turn
 
 ## Install
 
-1. Clone this directory somewhere permanent.
-2. Install its only dependency inside that directory: `pnpm install`.
-3. In DeepSeek Harness open **Plugins → Add plugin** and choose that directory, then enable the bundle.
+**From the plugin index.** Turn on the experimental **Custom plugin indexes** bundle (Plugins → Experimental plugins), then add this index source under **Plugins → Discover → Index sources**:
+
+```
+https://qianhanglv.github.io/dsh-token-budget/market/index.json
+```
+
+**From npm.** **Plugins → Add plugin → Install a third-party plugin**, then enter:
+
+```
+@qianhanglv/dsh-token-budget@1.0.0
+```
+
+**From a local checkout.** Clone this directory somewhere permanent, run `pnpm install` inside it, then choose that directory in **Plugins → Add plugin** and enable the bundle.
+
+The index served to DSH lives in [`market/index.json`](market/index.json); GitHub Pages publishes this directory as-is.
 
 The bundle's `cordis.patch.yml` inserts one Host row (`token-budget`); the Client half registers the composer control and leaves the page alone otherwise.
 

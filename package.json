@@ -1,5 +1,5 @@
 {
-  "name": "dsh-token-budget",
+  "name": "@qianhanglv/dsh-token-budget",
   "version": "1.0.0",
   "type": "module",
   "description": "Per-turn token budget for DeepSeek Harness: live usage in the composer, a negotiable 80% reminder, and a hard stop at 125%.",
@@ -37,11 +37,24 @@
     "@deepseek-ai/schemastery": "^3.19.0"
   },
   "keywords": [
-    "deepseek-harness",
     "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
     "plugin",
     "token",
-    "budget"
+    "budget",
+    "cost"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qianhanglv/dsh-token-budget.git"
+  },
+  "homepage": "https://github.com/qianhanglv/dsh-token-budget#readme",
+  "bugs": {
+    "url": "https://github.com/qianhanglv/dsh-token-budget/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "license": "MIT"
 }

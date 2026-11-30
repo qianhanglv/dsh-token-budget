@@ -45,9 +45,21 @@ agent 的一轮输出没有固定价格。它由若干个步骤组成，而每�
 
 ## 安装
 
-1. 把这个目录 clone 到固定位置。
-2. 在该目录里安装唯一依赖：`pnpm install`。
-3. 打开 DeepSeek Harness 的 **插件 → 添加插件**，选择这个目录，然后启用。
+**通过插件索引（推荐）**：先在 插件 → 实验性插件 里打开 **Custom plugin indexes**，再到 **插件 → Discover → 索引源** 添加：
+
+```
+https://qianhanglv.github.io/dsh-token-budget/market/index.json
+```
+
+**通过 npm**：插件 → 添加插件 → 安装第三方插件，填入：
+
+```
+@qianhanglv/dsh-token-budget@1.0.0
+```
+
+**通过本地目录**：把仓库 clone 到固定位置，在该目录执行 `pnpm install`，然后在 **插件 → 添加插件** 里选择这个目录并启用。
+
+Discover 读取的索引就是仓库里的 [`market/index.json`](market/index.json)，由 GitHub Pages 直接托管这个目录。
 
 插件的 `cordis.patch.yml` 会插入一行 Host 配置（`token-budget`）；客户端那半边只注册输入框控件，不改动其它页面。
 
