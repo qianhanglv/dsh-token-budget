@@ -1,6 +1,6 @@
 {
   "name": "@qianhanglv/dsh-token-budget",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Per-turn token budget for DeepSeek Harness: live usage in the composer, a negotiable 80% reminder, and a hard stop at 125%.",
   "exports": {

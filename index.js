@@ -362,7 +362,7 @@ export async function apply(ctx, config) {
     const key = `${sessionId}:${turn}`
     let found = flags.get(key)
     if (found === undefined) {
-      found = { warned: false, full: false, wrapped: false, childBase: undefined }
+      found = { quota: 0, warned: false, full: false, wrapped: false, childBase: undefined }
       flags.set(key, found)
       if (flags.size > 64) {
         const oldest = flags.keys().next()
@@ -478,6 +478,15 @@ export async function apply(ctx, config) {
     if (quota <= 0) return decision
 
     const turnFlags = flagsFor(agent.session.id, turn)
+    // A changed quota starts its own ladder: a tier picked — or an extension
+    // granted — mid-turn must be judged against the new limit, not against the
+    // thresholds already spent on the old one.
+    if (turnFlags.quota !== quota) {
+      turnFlags.quota = quota
+      turnFlags.warned = false
+      turnFlags.full = false
+      turnFlags.wrapped = false
+    }
     const thisTurn = state.turn === turn ? state.used : 0
     const used = thisTurn + await subagentSpent(agent, turnFlags)
     const percent = (used / quota) * 100
@@ -497,20 +506,31 @@ export async function apply(ctx, config) {
         '</system-reminder>',
       ].join('\n')
       recordNotice(`${clock()} 本轮用量 ${Math.round(percent)}%，已提醒 AI 收尾（硬线 ${STOP_PCT}%）。`, agent.session.id, turn)
+    } else if (percent >= WARN_PCT && !turnFlags.warned) {
+      // The invitation is the point of the 80% rung, so it outranks the "spent"
+      // notice: arriving at or above 100% (a lowered quota, a big step) still
+      // gets the invitation, folded into one message.
+      turnFlags.warned = true
+      const spent = percent >= 100
+      if (spent) turnFlags.full = true
+      const lines = [
+        '<system-reminder>',
+        `Token budget: ${Math.round(percent)}% used (${fmt(used)} of ${fmt(quota)}).`,
+        spent
+          ? `The quota is spent but the turn is not blocked: wrap-up is forced at ${WRAP_PCT}% and the hard stop is at ${STOP_PCT}%.`
+          : `If the remaining ${fmt(Math.max(0, quota - used))} is not enough for the rest of the task, call \`${TOOL_NAME}\` now and tell the user what you still need.`,
+        spent
+          ? `If you still need more budget, call \`${TOOL_NAME}\` now and say what is missing; otherwise answer with the best result you have. This invitation is sent once per budget.`
+          : `If it is enough, continue without asking — this reminder is sent once per budget.`,
+        `Wrap-up is forced at ${WRAP_PCT}% and the turn stops before the request that would cross ${STOP_PCT}%.`,
+        '</system-reminder>',
+      ]
+      text = lines.join('\n')
     } else if (percent >= 100 && !turnFlags.full) {
       turnFlags.full = true
       text = [
         '<system-reminder>',
         `Token budget: 100% used (${fmt(used)} of ${fmt(quota)}). The quota is spent but only ${WRAP_PCT}% triggers mandatory wrap-up and ${STOP_PCT}% hard-stops the turn. Prefer a short, complete answer over more exploration.`,
-        '</system-reminder>',
-      ].join('\n')
-    } else if (percent >= WARN_PCT && !turnFlags.warned) {
-      turnFlags.warned = true
-      text = [
-        '<system-reminder>',
-        `Token budget: ${Math.round(percent)}% used (${fmt(used)} of ${fmt(quota)}).`,
-        `If the remaining ${fmt(quota - used)} is not enough for the rest of the task, call \`${TOOL_NAME}\` now and tell the user what you still need. If it is enough, continue without asking — this reminder is sent once per budget.`,
-        `Wrap-up is forced at ${WRAP_PCT}% and the turn stops before the request that would cross ${STOP_PCT}%.`,
         '</system-reminder>',
       ].join('\n')
     }
