@@ -55,7 +55,7 @@ https://qianhanglv.github.io/dsh-token-budget/market/index.json
 **From npm.** **Plugins → Add plugin → Install a third-party plugin**, then enter:
 
 ```
-@qianhanglv/dsh-token-budget@1.0.0
+@qianhanglv/dsh-token-budget@1.0.1
 ```
 
 **From a local checkout.** Clone this directory somewhere permanent, run `pnpm install` inside it, then choose that directory in **Plugins → Add plugin** and enable the bundle.

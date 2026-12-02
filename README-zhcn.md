@@ -55,7 +55,7 @@ https://qianhanglv.github.io/dsh-token-budget/market/index.json
 **通过 npm**：插件 → 添加插件 → 安装第三方插件，填入：
 
 ```
-@qianhanglv/dsh-token-budget@1.0.0
+@qianhanglv/dsh-token-budget@1.0.1
 ```
 
 **通过本地目录**：把仓库 clone 到固定位置，在该目录执行 `pnpm install`，然后在 **插件 → 添加插件** 里选择这个目录并启用。
