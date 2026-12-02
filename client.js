@@ -14,7 +14,7 @@
  */
 
 window.__ModuleLoader__.load({
-  id: 'dsh-token-budget',
+  id: '@qianhanglv/dsh-token-budget',
   factory(require) {
     const React = require('react')
     const ReactDOM = require('react-dom')
