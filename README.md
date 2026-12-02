@@ -78,6 +78,7 @@ Built against DeepSeek Harness 0.2.x. The Host half needs the `tools`, `systemPr
 
 ## Known limits
 
+- **A quota change re-arms the ladder.** Lowering a tier, or granting an extension, re-evaluates the 80/100/120% rungs against the new quota, so the invitation can arrive again within the same turn. If the change leaves usage at or above 125% of the new quota, the turn stops instead of inviting — no extension could rescue it.
 - **Checks land on step boundaries.** Usage is only known after a model reply finishes, so a single step can jump from 95% to 127%; the 100% and 120% reminders are not guaranteed to appear before a stop.
 - **Tools issued in the crossing step still run.** The stop happens before the *next* request, not in the middle of a step that was already approved.
 - **A hard stop has no error row.** The turn simply ends; the notice above the composer explains why and says that any new message starts a fresh turn.
