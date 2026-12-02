@@ -26,6 +26,7 @@ This plugin puts a ceiling in the composer, shows the running total next to it, 
   | 125% | the turn is ended before the next model request |
 
 - **Extension card.** `request_token_budget` opens one card with fixed options: the model's own suggestion, +50%, +100%, and +300% of the initial quota, unlimited for this turn, or decline. If nobody answers in time the configured fallback runs; if the user picks "Take time" the countdown pauses and the card waits.
+- **A changed tier restarts its ladder.** Switching tiers mid-turn, granting an extension, or lowering the quota re-evaluates against the new limit, so a tier set at or below what the turn already used invites the model to ask right away instead of waiting for usage to grow.
 - **Guard rails in the menu.** Selecting a tier that would stop the running turn asks once before switching, and the menu marks such tiers in red.
 - **Notices.** Budget events that would otherwise be invisible (a hard stop, an auto-answered card, a granted extension) appear above the composer, grouped by turn, with older turns folded into a history line.
 - **Per-Session.** The selected tier lives in the Session log, so it survives reload, resume, and fork; usage is counted per turn and never carries into the next one.
